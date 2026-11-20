@@ -59,6 +59,10 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+          "host":"0.0.0.0",
+          "allowedHosts":["frontend","localhost"]
+           },
           "configurations": {
             "production": {
               "buildTarget": "SomeBankingFrontend:build:production"
@@ -94,5 +98,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

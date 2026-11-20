@@ -1,0 +1,8 @@
+FROM node:20-alpine
+Run apk add --no-cache git
+workdir /app
+Run git clone https://github.com/mmenapace/SomeBankingApp.git .
+workdir /app/frontend
+Run npm install
+EXPOSE 4200
+cmd ["npm", "start","--","--host","0.0.0.0"]

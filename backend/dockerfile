@@ -1,0 +1,10 @@
+from  python:3.13-slim
+workdir /app
+Run apt-get update && apt-get install -y git
+Run git clone https://github.com/mmenapace/SomeBankingApp.git .
+workdir /app/backend
+copy requirements.txt .
+Run pip install --no-cache-dir -r requirements.txt
+Run pip install --no-cache-dir fastapi uvicorn
+EXPOSE 8000
+cmd ["uvicorn","main:app","--host","0.0.0.0","--port","8000"]
