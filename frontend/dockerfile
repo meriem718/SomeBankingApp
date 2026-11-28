@@ -1,7 +1,7 @@
 FROM node:20-alpine
 Run apk add --no-cache git
 workdir /app
-Run git clone https://github.com/mmenapace/SomeBankingApp.git .
+Run git clone https://github.com/meriem718/SomeBankingApp.git .
 workdir /app/frontend
 Run npm install
 EXPOSE 4200
