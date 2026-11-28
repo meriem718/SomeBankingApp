@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone repository') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/meriem718/SomeBankingApp.git'
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                sh 'docker build -f backend/dockerfile -t banking-backend ./backend'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                sh 'docker build -f frontend/dockerfile -t banking-frontend ./frontend'
+            }
+        }
+    }
+}
